@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#172e43">
+  <meta name="description" content="Your GCSE Maths build home: open the Build Studio, app sample and studio sample from one place.">
+  <title>GCSE Maths · Build home</title>
+  <style>
+    :root {
+      --page: #f5f7f9;
+      --paper: #fff;
+      --ink: #172e43;
+      --body: #526171;
+      --line: #dbe2e8;
+      --blue: #204f81;
+      --gold: #e3c58b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #1769c2; outline-offset: 6px; }
+    .skip-link {
+      position: absolute; left: 20px; top: -100px; z-index: 3;
+      padding: 12px 18px; background: white; border: 1px solid var(--ink);
+      border-radius: 5px;
+    }
+    .skip-link:focus { top: 12px; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .masthead { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .masthead-inner {
+      max-width: 1120px; margin: auto; padding: 23px 36px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .identity { display: flex; align-items: center; gap: 13px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 39px; height: 39px;
+      border-radius: 10px; background: var(--ink); color: white;
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-name { font-size: 1.125rem; font-weight: 700; letter-spacing: -.025em; }
+    .masthead-label { color: var(--body); font-size: .875rem; }
+    main { max-width: 1120px; margin: auto; padding: 57px 36px 30px; }
+    .intro { margin-bottom: 33px; }
+    .eyebrow {
+      margin: 0 0 14px; font-size: .8125rem; font-weight: 650;
+      letter-spacing: .11em; text-transform: uppercase; color: #5a6b7b;
+    }
+    h1 {
+      font-size: clamp(2.05rem, 4.4vw, 3.125rem); font-weight: 650;
+      line-height: 1.12; letter-spacing: -.045em; margin: 0 0 16px;
+    }
+    .intro-text {
+      font-size: 1.0625rem; color: var(--body); line-height: 1.65;
+      margin: 0; max-width: 690px;
+    }
+    .destinations { display: grid; gap: 16px; }
+    .destination {
+      display: grid; grid-template-columns: 58px minmax(0,1fr) 178px;
+      align-items: center; gap: 25px; padding: 28px 29px;
+      border: 1px solid var(--line); border-radius: 12px;
+      text-decoration: none; background: var(--paper);
+      box-shadow: 0 3px 9px rgba(23,46,67,.025);
+      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+    }
+    .destination:hover {
+      border-color: #9bb0c4;
+      box-shadow: 0 7px 20px rgba(23,46,67,.065);
+      transform: translateY(-2px);
+    }
+    .resource-icon {
+      width: 58px; height: 58px; border-radius: 12px;
+      display: grid; place-items: center; color: var(--blue);
+      background: #edf3f8; border: 1px solid #e1e9f0;
+    }
+    .resource-icon svg { width: 28px; height: 28px; }
+    .resource-copy { min-width: 0; }
+    .resource-label {
+      display: block; font-size: .8125rem; font-weight: 550;
+      color: #657583; margin-bottom: 5px;
+    }
+    h2 { margin: 0 0 7px; font-size: 1.4375rem; font-weight: 650; letter-spacing: -.025em; line-height: 1.25; }
+    .resource-description { font-size: 1rem; line-height: 1.55; color: var(--body); margin: 0; max-width: 510px; }
+    .resource-path { display: block; margin-top: 11px; font-size: .8125rem; color: #687887; overflow-wrap: anywhere; }
+    .open-label {
+      display: flex; align-items: center; justify-content: center; min-height: 46px;
+      padding: 11px 15px; border: 1px solid #c9d5df; background: #f9fbfc;
+      border-radius: 7px; font-size: .875rem; font-weight: 650; line-height: 1.4;
+      text-align: center; transition: background .16s ease;
+    }
+    .destination:hover .open-label { background: #eef3f7; }
+    .destination.primary {
+      background: var(--ink); color: white; border-color: var(--ink);
+      box-shadow: 0 5px 15px rgba(23,46,67,.07);
+    }
+    .destination.primary:hover { border-color: #47677f; box-shadow: 0 9px 25px rgba(23,46,67,.12); }
+    .primary .resource-icon { background: #243e53; border-color: #395064; color: var(--gold); }
+    .primary .resource-label { color: var(--gold); }
+    .primary .resource-description { color: #d2dde6; }
+    .primary .resource-path { color: #b2c2d0; }
+    .primary .open-label { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+    .primary:hover .open-label { background: #efdaa9; }
+    .destination.primary:focus-visible { outline-color: #1769c2; }
+    .page-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+      margin-top: 28px; padding: 22px 0 6px; border-top: 1px solid var(--line);
+      color: #5d6d7b; font-size: .8125rem; line-height: 1.6;
+    }
+    .page-footer p { margin: 0; }
+    @media (max-width: 720px) {
+      .masthead-inner { padding: 20px 23px; }
+      main { padding: 38px 23px 24px; }
+      .intro { margin-bottom: 27px; }
+      .destination { grid-template-columns: 46px minmax(0,1fr); gap: 15px; padding: 23px; align-items: start; }
+      .resource-icon { width: 46px; height: 46px; border-radius: 9px; }
+      .resource-icon svg { width: 25px; height: 25px; }
+      .open-label { grid-column: 1 / -1; margin-top: 2px; min-height: 48px; font-size: .9375rem; }
+      h2 { font-size: 1.3125rem; }
+      .resource-description { font-size: 1rem; }
+    }
+    @media (max-width: 420px) {
+      .masthead-inner { padding: 17px 18px; gap: 12px; }
+      .masthead-label { font-size: .8125rem; }
+      .identity { gap: 9px; }
+      .brand-name { font-size: 1rem; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 8px; }
+      main { padding: 32px 18px 23px; }
+      .destination { padding: 20px 18px; gap: 14px; }
+      .resource-path { font-size: .75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+      .destination:hover { transform: none; }
+    }
+    @media (forced-colors: active) {
+      .destination, .open-label, .resource-icon { border: 1px solid CanvasText; }
+      .brand-mark { border: 1px solid CanvasText; }
+    }
+    @media print {
+      :root, body { background: white; color: black; }
+      main { padding: 25px 0; }
+      .destination { break-inside: avoid; box-shadow: none; }
+      .destination.primary { background: white; color: black; border-color: black; }
+      .primary .resource-label, .primary .resource-description, .primary .resource-path { color: black; }
+      .open-label, .resource-icon { display: none; }
+      .destination { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#workspaces">Skip to workspaces</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="identity">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M5 7h5M7.5 4.5v5M15 7h5M5 16h5M15 14h5M15 18h5"/></svg>
+        </span>
+        <span class="brand-name">GCSE Maths</span>
+      </div>
+      <span class="masthead-label">Build workspace</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-heading">
+      <p class="eyebrow">Your project home</p>
+      <h1 id="page-heading">Everything for your build.</h1>
+      <p class="intro-text">Your Build Studio and sample apps, together in one place.<br>Choose where you want to work.</p>
+    </section>
+    <nav class="destinations" id="workspaces" aria-label="GCSE Maths workspaces" aria-describedby="link-behaviour">
+      <a class="destination primary" href="https://mathbase1.github.io/gcse-build/" target="_blank" rel="noopener noreferrer" aria-labelledby="build-title build-open" aria-describedby="build-description build-tab">
+        <span class="resource-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="20" height="21" rx="2.5"/><path d="M4 9h20M9 9v15.5M13 13.5h7M13 17.5h7M13 21h4M7 6.3h.1M10 6.3h.1"/></svg>
+        </span>
+        <div class="resource-copy">
+          <span class="resource-label">Build &amp; audit</span>
+          <h2 id="build-title">Build Studio</h2>
+          <p class="resource-description" id="build-description">Open your build tools, specifications and prompts.</p>
+          <span class="resource-path">mathbase1.github.io/gcse-build/</span>
+        </div>
+        <span class="open-label" id="build-open">Open Build Studio</span>
+        <span class="visually-hidden" id="build-tab">Opens in a new tab.</span>
+      </a>
+      <a class="destination" href="https://mathbase1.github.io/gcse-app-sample/" target="_blank" rel="noopener noreferrer" aria-labelledby="app-title app-open" aria-describedby="app-description app-tab">
+        <span class="resource-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="21" height="20" rx="2.5"/><path d="M3.5 9.5h21M7 6.7h.1M10 6.7h.1M8 14h12M8 18h7"/><path d="m19 18 1.7 1.7L24 16.4"/></svg>
+        </span>
+        <div class="resource-copy">
+          <span class="resource-label">App reference</span>
+          <h2 id="app-title">App sample</h2>
+          <p class="resource-description" id="app-description">Explore the sample app and use it as a reference for your build.</p>
+          <span class="resource-path">mathbase1.github.io/gcse-app-sample/</span>
+        </div>
+        <span class="open-label" id="app-open">Open app sample</span>
+        <span class="visually-hidden" id="app-tab">Opens in a new tab.</span>
+      </a>
+      <a class="destination" href="https://mathbase1.github.io/gcse-studio-sample/" target="_blank" rel="noopener noreferrer" aria-labelledby="studio-title studio-open" aria-describedby="studio-description studio-tab">
+        <span class="resource-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="21" height="20" rx="2.5"/><path d="M10 4v20M3.5 9.5H10M14 9h6M14 14h6M14 19h6M6.5 13h.1M6.5 17h.1"/></svg>
+        </span>
+        <div class="resource-copy">
+          <span class="resource-label">Dashboard reference</span>
+          <h2 id="studio-title">Studio sample</h2>
+          <p class="resource-description" id="studio-description">Open the sample studio dashboard to review its layout and navigation.</p>
+          <span class="resource-path">mathbase1.github.io/gcse-studio-sample/</span>
+        </div>
+        <span class="open-label" id="studio-open">Open studio sample</span>
+        <span class="visually-hidden" id="studio-tab">Opens in a new tab.</span>
+      </a>
+    </nav>
+    <footer class="page-footer">
+      <p>GCSE Maths &nbsp;·&nbsp; Build home</p>
+      <p id="link-behaviour">All workspaces open in a new tab.</p>
+    </footer>
+  </main>
+</body>
+</html>
